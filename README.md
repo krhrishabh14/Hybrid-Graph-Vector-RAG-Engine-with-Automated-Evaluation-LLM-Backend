@@ -1,8 +1,3 @@
-Your local VS Code workspace shows the updated project structure with `api/main.py`, `ingestion/chunker.py`, and `ingestion/parser.py` in addition to the files previously visible on GitHub.
-
-Here is the updated `README.md` reflecting those files:
-
-```markdown
 # Hybrid Graph-Vector RAG Engine with Automated Evaluation
 
 ![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
