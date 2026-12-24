@@ -171,8 +171,3 @@ docker compose exec api python -m eval.run_eval --dataset eval/golden_dataset.js
 
 **Hrishabh Kumar** — [GitHub](https://www.google.com/search?q=https://github.com/krhrishabh14)
 
-```
-
-Save this as `README.md` in your new repo folder, and when you're ready, I can write the starter `requirements.txt`, `docker-compose.yml`, and `retrieval/hybrid_search.py` to get it running.
-
-```
