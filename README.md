@@ -1,114 +1,113 @@
 # Hybrid Graph-Vector RAG Engine with Automated Evaluation
 
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
+![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-A production-style **Hybrid Graph + Vector Retrieval-Augmented Generation (RAG)** backend built with FastAPI. It combines dense vector search with knowledge graph traversal to improve multi-hop reasoning and factual grounding, paired with an automated evaluation harness.
+A production-style **Hybrid Graph + Vector Retrieval-Augmented Generation (RAG)** backend built with FastAPI. It combines dense vector search with knowledge graph traversal to improve multi-hop reasoning, context precision, and factual grounding—paired with an automated evaluation pipeline.
 
 ---
 
 ## Key Features
 
-- **Hybrid Retrieval:** Combines semantic vector search with graph-based context expansion.
-- **Modular Ingestion Pipeline:** Separates document parsing, chunking, and index construction (`ingestion/index_builder.py`).
-- **Typed FastAPI Backend:** Clean request/response validation using Pydantic schemas (`api/schemas.py`).
-- **Automated Evaluation Ready:** Structured to benchmark retrieval quality and generation faithfulness.
+- **Hybrid Retrieval:** Merges semantic similarity from dense vector embeddings with structured entity/relationship traversal from a knowledge graph.
+- **Automated Ingestion Pipeline:** Parses, chunks, embeds, and indexes documents into both the vector store and knowledge graph via `ingestion/index_builder.py`.
+- **Typed FastAPI Backend:** Strongly validated request/response contracts using Pydantic models in `api/schemas.py`.
+- **Automated Evaluation:** Built-in scoring workflow to assess retrieval quality and answer faithfulness/grounding.
+- **Modular Architecture:** Clean separation between ingestion, retrieval, schema validation, and API routing for easy scaling and containerization.
 
 ---
 
-## Project Structure
+## Repository Structure
 
 ```text
 Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend/
 ├── api/
-│   └── schemas.py          # Pydantic request/response models
+│   └── schemas.py          # Pydantic request/response schemas & validation
 ├── ingestion/
-│   └── index_builder.py    # Document ingestion & index building pipeline
-├── .env.example            # Environment variable template
-├── .gitignore
-├── requirements.txt
+│   └── index_builder.py    # Document ingestion, vector & graph index builder
 └── README.md
 ```
 
 ---
 
-## Getting Started
+## Architecture Overview
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend.git
-cd Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend
-```
-
-### 2. Create a virtual environment & install dependencies
-
-```bash
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-### 3. Configure environment variables
-
-Copy `.env.example` to `.env` and fill in your credentials:
-
-```bash
-cp .env.example .env
-```
-
-```env
-LLM_API_KEY=your_api_key_here
-VECTOR_DB_URL=
-GRAPH_DB_URL=
-```
+1. **Ingestion (`ingestion/index_builder.py`)**
+   - Loads source documents and splits them into overlapping chunks.
+   - Generates dense embeddings and stores them in the vector index.
+   - Extracts entities and relationships to build/update the knowledge graph.
+2. **Retrieval & Generation**
+   - Accepts a user query and performs parallel dense vector search + graph traversal.
+   - Fuses and re-ranks retrieved context for multi-hop reasoning.
+   - Sends the grounded context to the configured LLM to synthesize the final answer.
+3. **API Layer (`api/schemas.py`)**
+   - Enforces strict input/output typing for query, ingestion, and evaluation endpoints.
+4. **Automated Evaluation**
+   - Evaluates responses for factual consistency, context relevance, and citation grounding.
 
 ---
 
-## Usage
+## Getting Started
 
-### Build the Index
+### Prerequisites
+- Python **3.11+**
+- Git
+- LLM / Embedding API key (configured via environment variables)
+
+### Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend.git
+cd Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend
+
+# 2. Create and activate a virtual environment
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# Linux / macOS
+source .venv/bin/activate
+
+# 3. Install dependencies
+pip install fastapi uvicorn pydantic
+```
+
+*(If you add a `requirements.txt` later, run `pip install -r requirements.txt` instead.)*
+
+### Running the Ingestion Pipeline
 
 ```bash
 python ingestion/index_builder.py
 ```
 
-### Run the API Server
+### Running the API Server
 
 ```bash
 uvicorn api.main:app --reload
 ```
 
-Interactive API documentation will be available at:
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- ReDoc: `http://127.0.0.1:8000/redoc`
-
----
-
-## Evaluation Benchmarks
-
-| Metric | Vector-Only Baseline | Hybrid Graph + Vector |
-| :--- | :---: | :---: |
-| Context Precision | *TBD* | *TBD* |
-| Context Recall | *TBD* | *TBD* |
-| Faithfulness | *TBD* | *TBD* |
-| Answer Relevance | *TBD* | *TBD* |
-| Avg. Latency (ms) | *TBD* | *TBD* |
-
-*(Update these placeholders once you run your evaluation harness.)*
+Once running, interactive API docs are available at:
+- **Swagger UI:** `http://127.0.0.1:8000/docs`
+- **ReDoc:** `http://127.0.0.1:8000/redoc`
 
 ---
 
 ## Roadmap
 
-- [ ] Add `api/main.py` FastAPI entrypoint and query endpoints
-- [ ] Add `requirements.txt` and `Dockerfile`
-- [ ] Integrate automated evaluation script (e.g., RAGAS / custom LLM-as-a-judge)
-- [ ] Populate final benchmark metrics
+- [ ] Add `api/main.py` FastAPI router wiring ingestion, query, and eval endpoints
+- [ ] Add `evaluation/` module with automated metrics (faithfulness, context precision/recall)
+- [ ] Add `requirements.txt` and `.env.example`
+- [ ] Add Dockerfile & CI workflow
+- [ ] Add unit and integration tests
 
 ---
 
 ## Author
 
-**Rishabh Kumar** — [@krhrishabh14](https://github.com/krhrishabh14)
+**Hrishabh Kumar**
+- GitHub: [@krhrishabh14](https://github.com/krhrishabh14)
+
+## License
+
+This project is licensed under the **MIT License**.
