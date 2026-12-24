@@ -1,3 +1,8 @@
+Your local VS Code workspace shows the updated project structure with `api/main.py`, `ingestion/chunker.py`, and `ingestion/parser.py` in addition to the files previously visible on GitHub.
+
+Here is the updated `README.md` reflecting those files:
+
+```markdown
 # Hybrid Graph-Vector RAG Engine with Automated Evaluation
 
 ![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
@@ -11,10 +16,9 @@ A production-style **Hybrid Graph + Vector Retrieval-Augmented Generation (RAG)*
 ## Key Features
 
 - **Hybrid Retrieval:** Merges semantic similarity from dense vector embeddings with structured entity/relationship traversal from a knowledge graph.
-- **Automated Ingestion Pipeline:** Parses, chunks, embeds, and indexes documents into both the vector store and knowledge graph via `ingestion/index_builder.py`.
-- **Typed FastAPI Backend:** Strongly validated request/response contracts using Pydantic models in `api/schemas.py`.
-- **Automated Evaluation:** Built-in scoring workflow to assess retrieval quality and answer faithfulness/grounding.
-- **Modular Architecture:** Clean separation between ingestion, retrieval, schema validation, and API routing for easy scaling and containerization.
+- **Modular Ingestion Pipeline:** Dedicated parsing (`ingestion/parser.py`), chunking (`ingestion/chunker.py`), and dual vector/graph indexing (`ingestion/index_builder.py`).
+- **Typed FastAPI Backend:** FastAPI entrypoint in `api/main.py` backed by strongly validated Pydantic request/response contracts in `api/schemas.py`.
+- **Automated Evaluation:** Designed to support automated scoring for retrieval quality and answer faithfulness/grounding.
 
 ---
 
@@ -23,43 +27,51 @@ A production-style **Hybrid Graph + Vector Retrieval-Augmented Generation (RAG)*
 ```text
 Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend/
 ├── api/
+│   ├── main.py             # FastAPI application entrypoint & routes
 │   └── schemas.py          # Pydantic request/response schemas & validation
 ├── ingestion/
-│   └── index_builder.py    # Document ingestion, vector & graph index builder
+│   ├── chunker.py          # Document chunking logic
+│   ├── index_builder.py    # Vector & knowledge graph index builder
+│   └── parser.py           # Document parsing utilities
 └── README.md
+
 ```
 
 ---
 
 ## Architecture Overview
 
-1. **Ingestion (`ingestion/index_builder.py`)**
-   - Loads source documents and splits them into overlapping chunks.
-   - Generates dense embeddings and stores them in the vector index.
-   - Extracts entities and relationships to build/update the knowledge graph.
-2. **Retrieval & Generation**
-   - Accepts a user query and performs parallel dense vector search + graph traversal.
-   - Fuses and re-ranks retrieved context for multi-hop reasoning.
-   - Sends the grounded context to the configured LLM to synthesize the final answer.
-3. **API Layer (`api/schemas.py`)**
-   - Enforces strict input/output typing for query, ingestion, and evaluation endpoints.
-4. **Automated Evaluation**
-   - Evaluates responses for factual consistency, context relevance, and citation grounding.
+1. **Ingestion (`ingestion/`)**
+* `parser.py`: Loads and extracts raw text from source documents.
+* `chunker.py`: Splits extracted text into overlapping chunks for retrieval.
+* `index_builder.py`: Generates dense embeddings and builds/updates the vector store and knowledge graph.
+
+
+2. **API Layer (`api/`)**
+* `schemas.py`: Enforces strict input/output typing for API requests and responses.
+* `main.py`: Serves the FastAPI backend endpoints.
+
+
+3. **Automated Evaluation**
+* Evaluates responses for factual consistency, context relevance, and grounding.
+
+
 
 ---
 
 ## Getting Started
 
 ### Prerequisites
-- Python **3.11+**
-- Git
-- LLM / Embedding API key (configured via environment variables)
+
+* Python **3.11+**
+* Git
+* LLM / Embedding API key (configured via environment variables)
 
 ### Installation
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend.git
+git clone [https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend.git](https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend.git)
 cd Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend
 
 # 2. Create and activate a virtual environment
@@ -71,6 +83,7 @@ source .venv/bin/activate
 
 # 3. Install dependencies
 pip install fastapi uvicorn pydantic
+
 ```
 
 *(If you add a `requirements.txt` later, run `pip install -r requirements.txt` instead.)*
@@ -79,34 +92,37 @@ pip install fastapi uvicorn pydantic
 
 ```bash
 python ingestion/index_builder.py
+
 ```
 
 ### Running the API Server
 
 ```bash
 uvicorn api.main:app --reload
+
 ```
 
 Once running, interactive API docs are available at:
-- **Swagger UI:** `http://127.0.0.1:8000/docs`
-- **ReDoc:** `http://127.0.0.1:8000/redoc`
+
+* **Swagger UI:** `http://127.0.0.1:8000/docs`
+* **ReDoc:** `http://127.0.0.1:8000/redoc`
 
 ---
 
 ## Roadmap
 
-- [ ] Add `api/main.py` FastAPI router wiring ingestion, query, and eval endpoints
-- [ ] Add `evaluation/` module with automated metrics (faithfulness, context precision/recall)
-- [ ] Add `requirements.txt` and `.env.example`
-- [ ] Add Dockerfile & CI workflow
-- [ ] Add unit and integration tests
+* [ ] Add `evaluation/` module with automated metrics (faithfulness, context precision/recall)
+* [ ] Add `requirements.txt` and `.env.example`
+* [ ] Add Dockerfile & CI workflow
+* [ ] Add unit and integration tests
 
 ---
 
 ## Author
 
 **Hrishabh Kumar**
-- GitHub: [@krhrishabh14](https://github.com/krhrishabh14)
+
+* GitHub: [@krhrishabh14](https://www.google.com/search?q=https://github.com/krhrishabh14)
 
 ## License
 
