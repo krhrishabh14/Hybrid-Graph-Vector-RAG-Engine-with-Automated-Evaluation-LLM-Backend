@@ -1,24 +1,18 @@
 # Hybrid Graph-Vector RAG Engine with Automated Evaluation
 
-![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
+[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 A production-style **Hybrid Graph + Vector Retrieval-Augmented Generation (RAG)** backend built with FastAPI. It combines dense vector search with knowledge graph traversal to improve multi-hop reasoning, context precision, and factual grounding—paired with an automated evaluation pipeline.
 
----
-
 ## Key Features
-
 - **Hybrid Retrieval:** Merges semantic similarity from dense vector embeddings with structured entity/relationship traversal from a knowledge graph.
 - **Modular Ingestion Pipeline:** Dedicated parsing (`ingestion/parser.py`), chunking (`ingestion/chunker.py`), and dual vector/graph indexing (`ingestion/index_builder.py`).
 - **Typed FastAPI Backend:** FastAPI entrypoint in `api/main.py` backed by strongly validated Pydantic request/response contracts in `api/schemas.py`.
 - **Automated Evaluation:** Designed to support automated scoring for retrieval quality and answer faithfulness/grounding.
 
----
-
 ## Repository Structure
-
 ```text
 Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend/
 ├── api/
@@ -31,8 +25,6 @@ Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend/
 └── README.md
 
 ```
-
----
 
 ## Architecture Overview
 
@@ -51,8 +43,6 @@ Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend/
 * Evaluates responses for factual consistency, context relevance, and grounding.
 
 
-
----
 
 ## Getting Started
 
@@ -102,23 +92,24 @@ Once running, interactive API docs are available at:
 * **Swagger UI:** `http://127.0.0.1:8000/docs`
 * **ReDoc:** `http://127.0.0.1:8000/redoc`
 
----
-
 ## Roadmap
 
 * [ ] Add `evaluation/` module with automated metrics (faithfulness, context precision/recall)
 * [ ] Add `requirements.txt` and `.env.example`
-* [ ] Add Dockerfile & CI workflow
+* [ ] Add `Dockerfile` & CI workflow
 * [ ] Add unit and integration tests
-
----
 
 ## Author
 
 **Hrishabh Kumar**
 
-* GitHub: [@krhrishabh14](https://www.google.com/search?q=https://github.com/krhrishabh14)
+* **GitHub:** [@krhrishabh14](https://github.com/krhrishabh14)
+* **LinkedIn:** linkedin.com/in/hrishabh-kumar-01b941282
 
 ## License
 
 This project is licensed under the **MIT License**.
+
+```
+
+```
