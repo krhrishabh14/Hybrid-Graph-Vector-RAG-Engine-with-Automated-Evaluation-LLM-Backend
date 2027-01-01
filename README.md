@@ -56,7 +56,7 @@ Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend/
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend.git](https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend.git)
+git clone https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend.git
 cd Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend
 
 # 2. Create and activate a virtual environment
