@@ -1,115 +1,28 @@
-# Hybrid Graph-Vector RAG Engine with Automated Evaluation
+# Hybrid Graph + Vector RAG Engine
 
-[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+A planned Python backend that answers questions using both vector search and a knowledge graph.
 
-A production-style **Hybrid Graph + Vector Retrieval-Augmented Generation (RAG)** backend built with FastAPI. It combines dense vector search with knowledge graph traversal to improve multi-hop reasoning, context precision, and factual grounding—paired with an automated evaluation pipeline.
+> **Status: scaffold only.** The files below exist but are empty. There is nothing to run yet.
 
-## Key Features
-- **Hybrid Retrieval:** Merges semantic similarity from dense vector embeddings with structured entity/relationship traversal from a knowledge graph.
-- **Modular Ingestion Pipeline:** Dedicated parsing (`ingestion/parser.py`), chunking (`ingestion/chunker.py`), and dual vector/graph indexing (`ingestion/index_builder.py`).
-- **Typed FastAPI Backend:** FastAPI entrypoint in `api/main.py` backed by strongly validated Pydantic request/response contracts in `api/schemas.py`.
-- **Automated Evaluation:** Designed to support automated scoring for retrieval quality and answer faithfulness/grounding.
+## Planned design
 
-## Repository Structure
-```text
-Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend/
-├── api/
-│   ├── main.py             # FastAPI application entrypoint & routes
-│   └── schemas.py          # Pydantic request/response schemas & validation
-├── ingestion/
-│   ├── chunker.py          # Document chunking logic
-│   ├── index_builder.py    # Vector & knowledge graph index builder
-│   └── parser.py           # Document parsing utilities
-└── README.md
+| File | Planned role |
+| --- | --- |
+| `ingestion/parser.py` | Extract text from source documents |
+| `ingestion/chunker.py` | Split text into overlapping chunks |
+| `ingestion/index_builder.py` | Build the vector index and the knowledge graph |
+| `api/schemas.py` | Pydantic request and response models |
+| `api/main.py` | FastAPI endpoints |
 
-```
+A question would go to vector search and to the graph. The two result sets would be merged, then passed to an LLM to write a grounded answer.
 
-## Architecture Overview
+## Next steps
 
-1. **Ingestion (`ingestion/`)**
-* `parser.py`: Loads and extracts raw text from source documents.
-* `chunker.py`: Splits extracted text into overlapping chunks for retrieval.
-* `index_builder.py`: Generates dense embeddings and builds/updates the vector store and knowledge graph.
-
-
-2. **API Layer (`api/`)**
-* `schemas.py`: Enforces strict input/output typing for API requests and responses.
-* `main.py`: Serves the FastAPI backend endpoints.
-
-
-3. **Automated Evaluation**
-* Evaluates responses for factual consistency, context relevance, and grounding.
-
-
-
-## Getting Started
-
-### Prerequisites
-
-* Python **3.11+**
-* Git
-* LLM / Embedding API key (configured via environment variables)
-
-### Installation
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend.git
-cd Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend
-
-# 2. Create and activate a virtual environment
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# Linux / macOS
-source .venv/bin/activate
-
-# 3. Install dependencies
-pip install fastapi uvicorn pydantic
-
-```
-
-*(If you add a `requirements.txt` later, run `pip install -r requirements.txt` instead.)*
-
-### Running the Ingestion Pipeline
-
-```bash
-python ingestion/index_builder.py
-
-```
-
-### Running the API Server
-
-```bash
-uvicorn api.main:app --reload
-
-```
-
-Once running, interactive API docs are available at:
-
-* **Swagger UI:** `http://127.0.0.1:8000/docs`
-* **ReDoc:** `http://127.0.0.1:8000/redoc`
-
-## Roadmap
-
-* [ ] Add `evaluation/` module with automated metrics (faithfulness, context precision/recall)
-* [ ] Add `requirements.txt` and `.env.example`
-* [ ] Add `Dockerfile` & CI workflow
-* [ ] Add unit and integration tests
+- [ ] Parse and chunk one document type
+- [ ] Add vector search and a query endpoint
+- [ ] Add the knowledge graph and merge both result sets
+- [ ] Score faithfulness and context recall on a small test set
 
 ## Author
 
-**Hrishabh Kumar**
-
-* **GitHub:** [@krhrishabh14](https://github.com/krhrishabh14)
-* **LinkedIn:** linkedin.com/in/hrishabh-kumar-01b941282
-
-## License
-
-This project is licensed under the **MIT License**.
-
-```
-
-```
+**Hrishabh Kumar** · [GitHub](https://github.com/krhrishabh14) · [LinkedIn](https://www.linkedin.com/in/hrishabh-kumar-01b941282)
